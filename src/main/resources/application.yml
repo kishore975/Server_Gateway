@@ -1,0 +1,30 @@
+# Conversion to YAML from Properties formar report
+# Errors:
+# - Direct assignment 'server=' can not be combined with sub-property assignment 'server.port...'. Direct assignment is dropped!
+# Warnings:
+# - Multiple values [1b://STOCK-PRICE-API, 1b://STOCK-CALC-API] assigned to 'uri'. Values are merged into a yaml sequence node.
+# - Multiple values [/price/{companyName}, /calc/{companyName}/{qty}] assigned to 'Path'. Values are merged into a yaml sequence node.
+spring:
+  application:
+    name: GatewayServiceServer
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lowerCaseServiceId: true
+      routes:
+        - id: custservice
+          uri: lb://CUSTSERVICE
+          predicates:
+            - Path=/customer/**
+
+        - id: ordeservice
+          uri: lb://ORDESERVICE
+          predicates:
+            - Path=/orders/**
+
+server:
+  port: 8763
