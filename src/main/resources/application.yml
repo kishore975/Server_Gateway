@@ -9,22 +9,41 @@ spring:
     name: GatewayServiceServer
   main:
     web-application-type: reactive
+#  cloud:
+#    gateway:
+#      discovery:
+#        locator:
+#          enabled: true
+#          lowerCaseServiceId: true
+#      routes:
+#        - id: custservice
+#          uri: lb://CUSTSERVICE
+#          predicates:
+#            - Path=/customer/**
+#
+#        - id: ordeservice
+#          uri: lb://ORDESERVICE
+#          predicates:
+#            - Path=/orders/**
+
   cloud:
     gateway:
-      discovery:
-        locator:
-          enabled: true
-          lowerCaseServiceId: true
-      routes:
-        - id: custservice
-          uri: lb://CUSTSERVICE
-          predicates:
-            - Path=/customer/**
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          routes:
+            - id: customerservice
+              uri: lb://CUSTOMER-MSERVICE
+              predicates:
+               - Path=/customerAPI/**
 
-        - id: ordeservice
-          uri: lb://ORDESERVICE
-          predicates:
-            - Path=/orders/**
+            - id: orderservice
+              uri: lb://ORDER-MSERVICE
+              predicates:
+               - Path=/orderAPI/**
 
 server:
   port: 8763
